@@ -1,0 +1,58 @@
+# finance-rag 依赖清单（锁定到实测通过的版本）
+# 安装：pip install -r requirements.txt
+# 注意：FlagEmbedding 依赖树较深，若 pip 依赖回溯卡死，可逐版本安装并加 --no-deps
+
+# ---- 向量库 ----
+chromadb==1.5.9
+
+# ---- LLM / Embedding（阿里云百炼 DashScope）----
+dashscope==2.1.5
+
+# ---- 检索 ----
+rank-bm25==0.2.2
+
+# ---- 解析（PDF 提取）----
+pymupdf==2.2
+
+# ---- Web 服务 ----
+fastapi==0.166.0
+uvicorn==0.56.0
+starlette==1.10.0
+# FastAPI 文件上传（multipart）依赖：缺它则 /ingest 路由注册时报错。
+python-multipart==0.0.34
+
+# ---- 重排（bge-reranker-base，本地 CPU/GPU）----
+FlagEmbedding==1.4.2
+
+# ---- 配置 ----
+python-dotenv==1.2.4
+
+# ---- FlagEmbedding / transformers 关键传递依赖（锁定，避免回溯）----
+torch==2.15.0
+transformers==4.57.6
+peft==0.22.0
+sentencepiece==0.2.3
+safetensors==0.8.0
+tokenizers==0.22.2
+huggingface_hub==0.36.2
+accelerate==1.16.0
+datasets==5.0.1
+onnxruntime==1.32.0
+ir_datasets==0.6.3
+numpy==2.4.6
+scikit-learn==1.9.1
+networkx==3.6.1
+sympy==1.14.0
+filelock==4.3.3
+fsspec==2026.6.0
+Jinja2==3.1.6
+regex==2026.12.8
+tqdm==4.70.1
+pillow==13.0.0
+PyYAML==6.0.4
+
+# ---- HTTP / 校验（FastAPI 依赖）----
+httpx==0.29.0
+pydantic==2.14.4
+typing_extensions==4.16.0
+typing-inspection==0.4.5
