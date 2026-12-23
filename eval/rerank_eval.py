@@ -99,9 +99,9 @@ def main():
 
         # 双路 + 重排（阶段 3）
         if rk is not None:
-            # 生产链路每路取 5、RRF 后最多 10 候选，候选池天然 ≤10，
-            # 这里按 RRF 后的最大候选数取，保证与生产链路口径一致。
-            candidates = r.search(q, top_n=10)
+            # 候选池宽度与生产链路对齐：RRF 融合取 settings.RRF_TOP_N 条，
+            # 重排再从中精排 top_k 条。
+            candidates = r.search(q, top_n=settings.RRF_TOP_N)
             rr = dedup_texts(rk.rerank(q, candidates, top_n=top_k))
             rr_hit = any(hit_keywords(h["text"], kws) for h in rr)
             rr_rank = first_hit_rank(rr, kws)

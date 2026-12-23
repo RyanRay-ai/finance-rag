@@ -30,7 +30,7 @@ GROUPS_ORDER = ["纯向量", "双路召回", "双路+重排"]
 
 # 与 run_eval.py 保持一致的三组统一口径（修复 Top-K 不一致 bug 后引入）
 EVAL_TOP_K = 5          # 三组统一召回判定条数（Top-K）
-EVAL_RECALL_POOL = 10   # 重排组召回候选池宽度（宽召回 → 窄精排）
+EVAL_RECALL_POOL = 20   # 重排组召回候选池宽度（宽召回 → 窄精排），与 settings.RRF_TOP_N 对齐
 
 
 def fmt_rate(r):

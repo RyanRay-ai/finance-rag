@@ -65,16 +65,18 @@ CHUNK_OVERLAP = 100          # 相邻块之间的重叠长度（字符）
 COLLECTION_NAME = "finance_rag"
 
 # 每个问题在向量库中召回的数量（语义匹配）
-VECTOR_TOP_K = 5
+VECTOR_TOP_K = 10
 # 每个问题在 BM25 索引中召回的数量（关键词匹配）
-BM25_TOP_K = 5
+BM25_TOP_K = 30
 
 # RRF（Reciprocal Rank Fusion）融合参数
 #   RRF 公式：score(d) = Σ_{each ranker} 1 / (k + rank(d))
 #   k 越大，排名靠后的文档得分差异越小（越"温和"）；常用 k = 60。
 RRF_K = 60
 # 融合后最终返回给下游（重排/生成）的 Top-N 数量
-RRF_TOP_N = 10
+# 注意：召回池（VECTOR_TOP_K + BM25_TOP_K）必须明显大于本值，
+#       RRF 才真正起到「从多路候选中筛选」的作用；否则等于把两路结果并起来原样返回。
+RRF_TOP_N = 20
 
 # 双路召回开关：均为 True 时走双路 + RRF；单独关闭某一路可做消融实验。
 ENABLE_VECTOR = True
